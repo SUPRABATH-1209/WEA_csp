@@ -1,0 +1,624 @@
+@font-face {
+  font-family: "Mona Sans";
+  src: url("https://assets.codepen.io/64/Mona-Sans.woff2")
+        format("woff2 supports variations"),
+      url("https://assets.codepen.io/64/Mona-Sans.woff2")
+        format("woff2-variations");
+  font-weight: 100 1000;
+}
+@layer properties {
+  @property --bg-position {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 100;
+  }
+  @property --after-blur {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+  @property --after-opacity {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+  @property --before-opacity {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0.3;
+  }
+  @property --btn-offset {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+  @property --btn-scale {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+}
+:root {
+    --primary: #e91e63;
+    --secondary: #8A2BE2;
+    --accent: #FFD700;
+    --bg-gradient: linear-gradient(135deg, #f7f5f5 0%, #c3cfe2 100%);
+    --debug: 0;
+    /* colors */
+    --body-bg: hsl(0, 0%, 6%);
+    --btn-bg: hsl(0, 0%, 0%);
+    --btn-border-width: 1.5;
+    --btn-offset: 1;
+    --btn-scale: 1;
+    --after-bg: linear-gradient(
+      to right,
+      rgb(0 0 0),
+      rgb(0 0 0),
+      rgb(0 0 0),
+      rgb(0 0 0),
+      rgb(0 0 0),
+      rgb(0 0 0),
+      rgb(0 0 0),
+      rgb(0 0 0),
+      rgb(0 0 0),
+      rgb(0 0 0),
+      rgb(0 0 0),
+      rgb(0 0 0),
+      rgb(0 0 0)
+    );
+    --after-blur: 10;
+    --after-opacity: 1;
+    --after-pos-y: 10;
+    --before-opacity: 0.3;
+    /* positions */
+    --bg-position: 100;
+    --color-white: hsl(0, 0%, 100%);
+    --color-cyan: hsl(180, 100%, 50%);
+    --color-blue: hsl(240, 100%, 50%);
+    --color-purple: hsl(270, 100%, 50%);
+    --color-pink: hsl(330, 40%, 70%);
+    --color-red: hsl(0, 100%, 50%);
+    --color-yellow: hsl(60, 100%, 50%);
+    --color-lime: hsl(90, 100%, 75%);
+    --color-orange: oklch(69.1% 0.223 36.85);
+}
+@supports (color: color(display-p3 0 0 0)) {
+  :root {
+    --color-white: color(display-p3 1 1 1);
+    --color-cyan: color(display-p3 0 1 1);
+    --color-blue: color(display-p3 0 0 1);
+    --color-purple: color(display-p3 0.5 0 1);
+    --color-pink: color(display-p3 1 0.4 0.7);
+    --color-red: color(display-p3 1 0 0);
+    --color-yellow: color(display-p3 1 1 0);
+    --color-lime: color(display-p3 0.75 1 0);
+    --color-orange: color(display-p3 0.96 0.39 0.2);
+  }
+}
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+  outline: calc(var(--debug) * 1px) dotted red;
+  outline-offset: -1px;
+}
+body {
+    font-family: 'Arial', sans-serif;
+    background: var(--bg-gradient);
+    color: #333;
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+header {
+    background-color: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+header h1 { margin: 0; font-size: 2rem; }
+header p { margin: 5px 0 0; font-size: 1rem; }
+.navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 1000;
+}
+.hero-modal .modal-dialog { max-width: 600px; }
+.hero-modal .modal-content {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.pexels.com/photos/5665664/pexels-photo-5665664.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover;
+    color: white;
+    border: none;
+    text-align: center;
+}
+.hero-modal .modal-body h1 {
+    font-size: 3.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+    from { text-shadow: 0 0 20px var(--primary); }
+    to { text-shadow: 0 0 30px var(--accent); }
+}
+.hero-modal .btn-primary {
+    background: var(--primary);
+    border: none;
+    transition: all 0.3s ease;
+}
+.hero-modal .btn-primary:hover {
+    background: var(--secondary);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.section { padding: 80px 0; }
+.container { max-width: 1200px; margin: auto; padding: 20px; }
+h2 { color: var(--primary); text-align: center; margin-bottom: 30px; }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+    overflow: hidden;
+    border: none;
+    position: relative;
+    z-index: 1;
+}
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    opacity: 0.9;
+}
+.card img:hover {
+    transform: scale(1.08);
+    opacity: 1;
+}
+.card h3 {
+    color: var(--primary);
+    margin: 10px 0 5px;
+    font-size: 1.2rem;
+}
+.card h4 {
+    color: #555;
+    margin: 0 0 10px;
+    font-size: 1rem;
+}
+.card p {
+    font-size: 14px;
+    color: #333;
+    margin: 5px 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+}
+.card p strong {
+    width: 80px;
+    text-align: right;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: #333;
+    animation: indiaGlow 3s ease-in-out infinite;
+}
+@keyframes indiaGlow {
+    0% {
+        text-shadow: 0 0 5px rgba(255, 153, 51, 0.5);
+    }
+    33% {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+    66% {
+        text-shadow: 0 0 5px rgba(19, 136, 8, 0.5);
+    }
+    100% {
+        text-shadow: 0 0 10px rgba(255, 153, 51, 0.8), 0 0 15px rgba(255, 153, 51, 0.4);
+    }
+}
+.struggle {
+    color: #e74c3c;
+    font-style: italic;
+}
+.success {
+    color: #27ae60;
+    font-weight: bold;
+}
+/* Fade-in animation */
+.card {
+    animation: fadeIn 1s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.about { padding: 80px 0; }
+.tip-item {
+    background: #0D1127;
+    margin: 20px 0;
+    padding: 1.6rem 5rem 1.8rem 5rem;
+    border-radius: 5rem;
+    border: 5px solid #5978F3;
+    font-size: 1.8rem;
+    line-height: 1em;
+    letter-spacing: 0.075em;
+    transition: background 0.3s;
+    position: relative;
+    overflow: visible;
+    z-index: 1;
+    cursor: pointer;
+    color: white;
+    text-align: center;
+}
+.tip-item h4 {
+    color: white;
+    margin: 0 0 10px;
+    font-weight: 600;
+}
+.tip-item p {
+    font-size: 1rem;
+    color: white;
+    margin: 0;
+}
+.tip-item:hover {
+    background: #0F1C53;
+}
+.tip-item:hover svg,
+.tip-item:hover .dots {
+    opacity: 1;
+}
+.tip-item svg {
+    display: block;
+    position: absolute;
+    top: -0.75em;
+    left: -0.25em;
+    width: calc(100% + 0.5em);
+    height: calc(100% + 1.5em);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+    transition-delay: 0.1s;
+}
+.tip-item svg path {
+    stroke-dasharray: 100;
+    filter: url('#glow');
+}
+.tip-item svg path.line-1 {
+    stroke: #f6de8d;
+    stroke-dashoffset: 0;
+    animation: spark-1 3s linear infinite;
+}
+.tip-item svg path.line-2 {
+    stroke: #6bfeff;
+    stroke-dashoffset: 500;
+    animation: spark-2 3s linear infinite;
+}
+.tip-item .dots {
+    opacity: 0;
+    transition: opacity 0.3s;
+    transition-delay: 0.4s;
+}
+.tip-item .dots .dot {
+    width: 1rem;
+    height: 1rem;
+    background: white;
+    border-radius: 100%;
+    position: absolute;
+    opacity: 0;
+}
+.tip-item .dots .dot-1 {
+    top: 0;
+    left: 20%;
+    animation: fly-up 3s linear infinite;
+}
+.tip-item .dots .dot-2 {
+    top: 0;
+    left: 55%;
+    animation: fly-up 3s linear infinite;
+    animation-delay: 0.5s;
+}
+.tip-item .dots .dot-3 {
+    top: 0;
+    left: 80%;
+    animation: fly-up 3s linear infinite;
+    animation-delay: 1s;
+}
+.tip-item .dots .dot-4 {
+    bottom: 0;
+    left: 30%;
+    animation: fly-down 3s linear infinite;
+    animation-delay: 2.5s;
+}
+.tip-item .dots .dot-5 {
+    bottom: 0;
+    left: 65%;
+    animation: fly-down 3s linear infinite;
+    animation-delay: 1.5s;
+}
+@keyframes spark-1 {
+    to {
+        stroke-dashoffset: -1000;
+    }
+}
+@keyframes spark-2 {
+    to {
+        stroke-dashoffset: -500;
+    }
+}
+@keyframes fly-up {
+    0% { opacity: 0; transform: translateY(0) scale(0.2); }
+    5% { opacity: 1; transform: translateY(-1.5rem) scale(0.4); }
+    10%, 100% { opacity: 0; transform: translateY(-3rem) scale(0.2); }
+}
+@keyframes fly-down {
+    0% { opacity: 0; transform: translateY(0) scale(0.2); }
+    5% { opacity: 1; transform: translateY(1.5rem) scale(0.4); }
+    10%, 100% { opacity: 0; transform: translateY(3rem) scale(0.2); }
+}
+footer {
+    background: var(--secondary);
+    color: white;
+    text-align: center;
+    padding: 40px 0;
+    position: relative;
+    z-index: 1;
+}
+/* Rainbow Background Animation */
+.rainbow {
+    height: 100vh;
+    width: 0;
+    top: 0;
+    position: fixed;
+    transform: rotate(10deg);
+    transform-origin: top right;
+    z-index: -1;
+    will-change: right;
+    backface-visibility: hidden;
+}
+/* Color permutations (kept as-is for desktop) */
+.rainbow:nth-child(1) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(147 51 234), 0 0 50px 25px rgb(96 165 250), 50px 0 50px 25px rgb(94 234 212), 130px 0 80px 40px white;
+    animation: 44.1s linear infinite slide;
+    animation-delay: -1.8s;
+}
+.rainbow:nth-child(2) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(147 51 234), 0 0 50px 25px rgb(94 234 212), 50px 0 50px 25px rgb(96 165 250), 130px 0 80px 40px white;
+    animation: 43.2s linear infinite slide;
+    animation-delay: -3.6s;
+}
+.rainbow:nth-child(3) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(94 234 212), 0 0 50px 25px rgb(147 51 234), 50px 0 50px 25px rgb(96 165 250), 130px 0 80px 40px white;
+    animation: 42.3s linear infinite slide;
+    animation-delay: -5.4s;
+}
+.rainbow:nth-child(4) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(94 234 212), 0 0 50px 25px rgb(96 165 250), 50px 0 50px 25px rgb(147 51 234), 130px 0 80px 40px white;
+    animation: 41.4s linear infinite slide;
+    animation-delay: -7.2s;
+}
+.rainbow:nth-child(5) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(96 165 250), 0 0 50px 25px rgb(94 234 212), 50px 0 50px 25px rgb(147 51 234), 130px 0 80px 40px white;
+    animation: 40.5s linear infinite slide;
+    animation-delay: -9.0s;
+}
+.rainbow:nth-child(6) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(96 165 250), 0 0 50px 25px rgb(147 51 234), 50px 0 50px 25px rgb(94 234 212), 130px 0 80px 40px white;
+    animation: 39.6s linear infinite slide;
+    animation-delay: -10.8s;
+}
+.rainbow:nth-child(7) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(147 51 234), 0 0 50px 25px rgb(96 165 250), 50px 0 50px 25px rgb(94 234 212), 130px 0 80px 40px white;
+    animation: 38.7s linear infinite slide;
+    animation-delay: -12.6s;
+}
+.rainbow:nth-child(8) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(147 51 234), 0 0 50px 25px rgb(94 234 212), 50px 0 50px 25px rgb(96 165 250), 130px 0 80px 40px white;
+    animation: 37.8s linear infinite slide;
+    animation-delay: -14.4s;
+}
+.rainbow:nth-child(9) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(94 234 212), 0 0 50px 25px rgb(147 51 234), 50px 0 50px 25px rgb(96 165 250), 130px 0 80px 40px white;
+    animation: 36.9s linear infinite slide;
+    animation-delay: -16.2s;
+}
+.rainbow:nth-child(10) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(94 234 212), 0 0 50px 25px rgb(96 165 250), 50px 0 50px 25px rgb(147 51 234), 130px 0 80px 40px white;
+    animation: 36.0s linear infinite slide;
+    animation-delay: -18.0s;
+}
+.rainbow:nth-child(11) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(96 165 250), 0 0 50px 25px rgb(94 234 212), 50px 0 50px 25px rgb(147 51 234), 130px 0 80px 40px white;
+    animation: 35.1s linear infinite slide;
+    animation-delay: -19.8s;
+}
+.rainbow:nth-child(12) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(96 165 250), 0 0 50px 25px rgb(147 51 234), 50px 0 50px 25px rgb(94 234 212), 130px 0 80px 40px white;
+    animation: 34.2s linear infinite slide;
+    animation-delay: -21.6s;
+}
+.rainbow:nth-child(13) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(147 51 234), 0 0 50px 25px rgb(96 165 250), 50px 0 50px 25px rgb(94 234 212), 130px 0 80px 40px white;
+    animation: 33.3s linear infinite slide;
+    animation-delay: -23.4s;
+}
+.rainbow:nth-child(14) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(147 51 234), 0 0 50px 25px rgb(94 234 212), 50px 0 50px 25px rgb(96 165 250), 130px 0 80px 40px white;
+    animation: 32.4s linear infinite slide;
+    animation-delay: -25.2s;
+}
+.rainbow:nth-child(15) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(94 234 212), 0 0 50px 25px rgb(147 51 234), 50px 0 50px 25px rgb(96 165 250), 130px 0 80px 40px white;
+    animation: 31.5s linear infinite slide;
+    animation-delay: -27.0s;
+}
+.rainbow:nth-child(16) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(94 234 212), 0 0 50px 25px rgb(96 165 250), 50px 0 50px 25px rgb(147 51 234), 130px 0 80px 40px white;
+    animation: 30.6s linear infinite slide;
+    animation-delay: -28.8s;
+}
+.rainbow:nth-child(17) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(96 165 250), 0 0 50px 25px rgb(94 234 212), 50px 0 50px 25px rgb(147 51 234), 130px 0 80px 40px white;
+    animation: 29.7s linear infinite slide;
+    animation-delay: -30.6s;
+}
+.rainbow:nth-child(18) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(96 165 250), 0 0 50px 25px rgb(147 51 234), 50px 0 50px 25px rgb(94 234 212), 130px 0 80px 40px white;
+    animation: 28.8s linear infinite slide;
+    animation-delay: -32.4s;
+}
+.rainbow:nth-child(19) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(147 51 234), 0 0 50px 25px rgb(96 165 250), 50px 0 50px 25px rgb(94 234 212), 130px 0 80px 40px white;
+    animation: 27.9s linear infinite slide;
+    animation-delay: -34.2s;
+}
+.rainbow:nth-child(20) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(147 51 234), 0 0 50px 25px rgb(94 234 212), 50px 0 50px 25px rgb(96 165 250), 130px 0 80px 40px white;
+    animation: 27.0s linear infinite slide;
+    animation-delay: -36.0s;
+}
+.rainbow:nth-child(21) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(94 234 212), 0 0 50px 25px rgb(147 51 234), 50px 0 50px 25px rgb(96 165 250), 130px 0 80px 40px white;
+    animation: 26.1s linear infinite slide;
+    animation-delay: -37.8s;
+}
+.rainbow:nth-child(22) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(94 234 212), 0 0 50px 25px rgb(96 165 250), 50px 0 50px 25px rgb(147 51 234), 130px 0 80px 40px white;
+    animation: 25.2s linear infinite slide;
+    animation-delay: -39.6s;
+}
+.rainbow:nth-child(23) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(96 165 250), 0 0 50px 25px rgb(94 234 212), 50px 0 50px 25px rgb(147 51 234), 130px 0 80px 40px white;
+    animation: 24.3s linear infinite slide;
+    animation-delay: -41.4s;
+}
+.rainbow:nth-child(24) {
+    box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(96 165 250), 0 0 50px 25px rgb(147 51 234), 50px 0 50px 25px rgb(94 234 212), 130px 0 80px 40px white;
+    animation: 23.4s linear infinite slide;
+    animation-delay: -43.2s;
+}
+@keyframes slide {
+    from {
+        right: -25vw;
+    }
+    to {
+        right: 125vw;
+    }
+}
+.h {
+    box-shadow: 0 0 50vh 40vh white;
+    width: 100vw;
+    height: 0;
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    z-index: -1;
+}
+.v {
+    box-shadow: 0 0 35vw 25vw white;
+    width: 0;
+    height: 100vh;
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    z-index: -1;
+}
+/* Animated Linear Gradient for Tips Section */
+.animated-gradient {
+  background: linear-gradient(
+    -45deg,
+    #ee7752 0%,
+    #e73c7e 20%,
+    #23a6d5 40%,
+    #23d5ab 60%,
+    #5978f3 80%,
+    #ee7752 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  position: relative;
+}
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+}
+/* Mobile Optimization: Disable heavy animations */
+@media (max-width: 768px) {
+    .rainbow {
+        animation: none !important;
+        box-shadow: none !important;
+        opacity: 0 !important;
+        transform: none !important;
+        will-change: auto;
+    }
+    .h, .v {
+        display: none !important;
+    }
+    .tip-item svg path {
+        animation-duration: 5s; /* Slower on mobile */
+        opacity: 0.7;
+    }
+    .tip-item .dots {
+        display: none; /* Hide dots on mobile for perf */
+    }
+    .section {
+        padding: 40px 0;
+    }
+    .card p {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .card p strong {
+        width: auto;
+        text-align: left;
+        margin-bottom: 2px;
+    }
+    .gradient-title {
+        font-size: 1.8rem;
+        animation-duration: 3s;
+    }
+    .animated-gradient {
+        animation-duration: 20s; /* Slower motion on mobile */
+    }
+}
+
+/* Gradient Title Animation */
+.gradient-title {
+  background: linear-gradient(
+    -45deg,
+    var(--primary) 0%,
+    var(--secondary) 20%,
+    #23a6d5 40%,
+    #23d5ab 60%,
+    var(--accent) 80%,
+    #ee7752 100%
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 4s ease-in-out infinite;
+  position: relative;
+}
